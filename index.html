@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kumbh Tent — Luxury Pilgrimage Stays</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- ============ SPLASH ============ -->
+    <section class="screen screen-splash" id="screen-splash">
+      <div class="splash-om">ॐ</div>
+      <div class="splash-tent">⛺</div>
+      <div class="splash-title">Kumbh Tent</div>
+      <p class="splash-sub">Trusted, government-verified stays for pilgrims</p>
+      <div class="loader" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ LOGIN ============ -->
+    <section class="screen" id="screen-login" hidden>
+      <div class="pad">
+        <h2>Important Kumbh bathing dates</h2>
+        <div class="dates-strip" id="datesStrip"></div>
+
+        <div class="card">
+          <h2>Login</h2>
+          <p class="muted">Enter your mobile number to receive an OTP.</p>
+          <label class="field">
+            <span>Mobile number</span>
+            <input type="tel" id="loginMobile" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" />
+          </label>
+          <p class="error" id="loginError" role="alert"></p>
+          <button class="btn primary" id="sendOtpBtn">Send OTP</button>
+
+          <div id="otpBlock" hidden>
+            <label class="field" style="margin-top:14px">
+              <span>Enter OTP</span>
+              <input type="text" id="otpInput" placeholder="4-digit OTP" maxlength="4" inputmode="numeric" />
+              <small class="hint" id="otpHint"></small>
+            </label>
+            <p class="error" id="otpError" role="alert"></p>
+            <button class="btn primary" id="verifyOtpBtn">Verify &amp; Continue</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROFILE SETUP ============ -->
+    <section class="screen" id="screen-profile" hidden>
+      <div class="pad">
+        <h2>Tell us about you</h2>
+        <p class="muted">Used for your bookings and government ID verification.</p>
+        <div class="card">
+          <label class="field">
+            <span>Full name</span>
+            <input type="text" id="pName" placeholder="Full name" />
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" id="pEmail" placeholder="you@example.com" />
+          </label>
+          <label class="field">
+            <span>Gender preference</span>
+            <select id="pGender">
+              <option value="">Prefer not to say</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <p class="error" id="profileError" role="alert"></p>
+          <button class="btn primary" id="saveProfileBtn">Continue</button>
+          <button class="btn ghost" id="skipProfileBtn">Skip for now</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MAIN (post-login) ============ -->
+    <main id="mainArea" hidden>
+      <div class="topbar" id="topbar">
+        <button class="back" id="backBtn" hidden aria-label="Back">&#8592;</button>
+        <h1 id="topbarTitle">Explore Tents</h1>
+        <span style="width:24px"></span>
+      </div>
+
+      <!-- ============ EXPLORE ============ -->
+      <section class="screen" id="screen-explore" hidden>
+        <div class="pad">
+          <div class="search-row">
+            <input type="search" id="searchInput" placeholder="Search tents by name or location" aria-label="Search tents" />
+          </div>
+          <div class="chips" id="filterChips" role="tablist" aria-label="Filter by category">
+            <button class="chip is-active" data-cat="All" role="tab">All</button>
+            <button class="chip" data-cat="Regular" role="tab">Regular</button>
+            <button class="chip" data-cat="Luxury" role="tab">Luxury</button>
+            <button class="chip" data-cat="Premium" role="tab">Premium</button>
+          </div>
+          <label class="surge-toggle">
+            <input type="checkbox" id="surgeToggle" />
+            <span>Show surge pricing for the next peak bathing day</span>
+          </label>
+          <div class="tent-grid" id="tentGrid"></div>
+          <p class="muted empty" id="exploreEmpty" hidden>No tents match your search.</p>
+        </div>
+      </section>
+
+      <!-- ============ TENT DETAILS ============ -->
+      <section class="screen" id="screen-details" hidden>
+        <div id="detailsBody"></div>
+      </section>
+
+      <!-- ============ BOOKING ============ -->
+      <section class="screen" id="screen-booking" hidden>
+        <div class="pad" id="bookingBody"></div>
+      </section>
+
+      <!-- ============ PAYMENT ============ -->
+      <section class="screen" id="screen-payment" hidden>
+        <div class="pad" id="paymentBody"></div>
+      </section>
+
+      <!-- ============ CONFIRMATION / E-TICKET ============ -->
+      <section class="screen" id="screen-confirm" hidden>
+        <div class="pad" id="confirmBody"></div>
+      </section>
+
+      <!-- ============ MY BOOKINGS ============ -->
+      <section class="screen" id="screen-bookings" hidden>
+        <div class="pad">
+          <h2>My Bookings</h2>
+          <div id="bookingsList"></div>
+          <p class="muted empty" id="bookingsEmpty" hidden>No bookings yet. Explore tents to get started.</p>
+        </div>
+      </section>
+
+      <!-- ============ PROFILE & SUPPORT ============ -->
+      <section class="screen" id="screen-account" hidden>
+        <div class="pad" id="accountBody"></div>
+      </section>
+
+      <!-- ============ KYC ============ -->
+      <section class="screen" id="screen-kyc" hidden>
+        <div class="pad">
+          <h2>KYC Verification</h2>
+          <p class="muted">Government-required identity verification. Your data is encrypted before storage.</p>
+          <div class="card">
+            <label class="field">
+              <span>ID type</span>
+              <select id="kycType"></select>
+            </label>
+            <label class="field">
+              <span>ID number</span>
+              <input type="text" id="kycNumber" placeholder="Enter ID number" />
+              <small class="hint" id="kycHint"></small>
+            </label>
+            <label class="field">
+              <span>Upload ID document</span>
+              <input type="file" id="kycFile" accept="image/*,application/pdf" />
+            </label>
+            <p class="error" id="kycError" role="alert"></p>
+            <button class="btn primary" id="submitKycBtn">Encrypt &amp; Submit</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ BOTTOM NAV ============ -->
+    <nav class="tabbar" id="tabbar" hidden>
+      <button class="tab is-active" data-screen="explore">
+        <span class="tab-ico">⛺</span><span>Explore</span>
+      </button>
+      <button class="tab" data-screen="bookings">
+        <span class="tab-ico">🎟️</span><span>Bookings</span>
+      </button>
+      <button class="tab" data-screen="kyc">
+        <span class="tab-ico">🪪</span><span>KYC</span>
+      </button>
+      <button class="tab" data-screen="account">
+        <span class="tab-ico">👤</span><span>Account</span>
+      </button>
+    </nav>
+
+    <footer class="site-footer">
+      <p>Kumbh Tent — a front-end prototype. Built with vanilla HTML, CSS &amp; JS.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
